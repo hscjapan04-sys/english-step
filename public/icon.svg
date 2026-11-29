@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="28" fill="#16A34A"/>
+  <rect x="6" y="6" width="116" height="110" rx="23" fill="#22C55E"/>
+  <rect x="10" y="10" width="108" height="102" rx="20" fill="#FBF4DF"/>
+  <!-- Stepping blocks + Open Book emblem -->
+  <rect x="24" y="76" width="22" height="20" rx="5" fill="#16A34A"/>
+  <rect x="53" y="60" width="22" height="36" rx="5" fill="#0284C7"/>
+  <rect x="82" y="42" width="22" height="54" rx="5" fill="#F59E0B"/>
+  <path d="M93 22L96.5 29.5L104.5 30.5L98.5 36L100 44L93 40L86 44L87.5 36L81.5 30.5L89.5 29.5L93 22Z" fill="#D97706"/>
+  <text x="26" y="46" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="24" fill="#1E242B">ES</text>
+</svg>

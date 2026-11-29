@@ -1,0 +1,10 @@
+{
+  "name": "englishstep— コアイメージでわかる実用英語学習",
+  "description": "語順パズル・コアイメージ解説・ネイティブ音声で、英語の「なぜそう言うのか」が直感的に身につくステップ型英語学習アプリ。",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

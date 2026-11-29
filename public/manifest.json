@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "EnglishStep — コアイメージでわかる実用英語学習",
+  "short_name": "EnglishStep",
+  "description": "語順パズル・コアイメージ解説・ネイティブ音声で、英語の「なぜそう言うのか」が直感的に身につくステップ型英語学習アプリ。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF9F5",
+  "theme_color": "#16A34A",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

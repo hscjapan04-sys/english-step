@@ -1,0 +1,672 @@
+import { ASSETS, SkillNode } from './curriculum';
+
+export const SPECIAL_CHALLENGE_NODE: SkillNode = {
+  id: 'special-challenge-15',
+  unitNumber: 99,
+  title: '特別問題：全15問グランドスラム',
+  subtitle: '必須英単語・語順・会話・熟語・仮定法まで総力戦！15問すべて正解で一撃 +200 XP',
+  category: '特別問題 · 全15問チャレンジ',
+  estimatedMinutes: 8,
+  xpReward: 200,
+  accentColor: 'amber',
+  offsetX: 0,
+  coreConceptSummary: {
+    keyTakeaway:
+      '基礎の語順エンジンから英検上位レベルの仮定法・分詞・ネイティブ会話まで、全15問を連続突破すると一撃で 200 XP（宝箱1回分満タン）を獲得できます！',
+    jpVsEnComparison:
+      '全15問を順番に1問ずつクリアしていく特別モードです。途中で間違えても解説を読んで何度でも再挑戦できます。',
+    visualFormula: 'Stage 1 (基礎 1〜5問) → Stage 2 (実用・熟語 6〜10問) → Stage 3 (応用 11〜15問)',
+    commonMistake: '日本語の語順に引きずられて後ろから訳してしまう',
+    naturalFix: '常に「誰が・どうする」の骨格を置いてから説明パーツを後ろへつなぐ',
+  },
+  questions: [
+    // Q1: Word Order (SVO + Time/Place)
+    {
+      id: 'sp-q1',
+      unitId: 'special-challenge-15',
+      type: 'word-order',
+      promptJa: '【第1問】「私は昨日の夜、駅で友人にばったり会いました」を英語の語順で並べよう',
+      subPrompt: '場所（駅で）→ 時間（昨日の夜）の順番に注意！ ran into ＝ ばったり会った',
+      sceneImage: ASSETS.airport,
+      englishAudioText: 'I ran into my friend at the station last night.',
+      phoneticGuide: '/aɪ ræn ˈɪntuː maɪ frend æt ðə ˈsteɪʃən læst naɪt/',
+      katakanaRhythm: 'アイ ラニントゥ マイ フレンド アッザ ステイション ラスト ナイト',
+      correctTokens: [
+        'I',
+        'ran',
+        'into',
+        'my',
+        'friend',
+        'at',
+        'the',
+        'station',
+        'last',
+        'night.',
+      ],
+      distractorTokens: ['met', 'on'],
+      explanation: {
+        headline: '英語は「誰が＋どうした」のあとに「場所 → 時間」の順で並べる！',
+        coreRule:
+          'run into 〜 は「〜に偶然ぶつかる＝ばったり出くわす」というコアイメージの超頻出熟語です。文末は「場所（at the station）→ 時間（last night）」の順番が鉄則です。',
+        literalOrder: '私は / 飛び込んだ(ばったり会った) / 私の友人に / 駅という地点で / 昨夜',
+        nuanceNote: 'meet は「約束して会う」ニュアンスが強いため、偶然会ったときは run into が自然です。',
+        grammarBlocks: [
+          { role: 'S', label: '誰が (S)', english: 'I', japanese: '私は' },
+          { role: 'V', label: 'どうした (V)', english: 'ran into', japanese: 'ばったり会った' },
+          { role: 'O', label: '誰に (O)', english: 'my friend', japanese: '友人に' },
+          { role: 'M', label: '場所・時間 (M)', english: 'at the station last night', japanese: '駅で昨夜' },
+        ],
+      },
+    },
+
+    // Q2: Contextual Choice (Cafe ordering politeness)
+    {
+      id: 'sp-q2',
+      unitId: 'special-challenge-15',
+      type: 'contextual-choice',
+      promptJa: '【第2問】カフェで店員さんに「テイクアウトでホットラテを1ついただけますか？」と自然に頼む表現は？',
+      subPrompt: '「持ち帰りで」を表すネイティブ定番の2語にも注目！',
+      sceneImage: ASSETS.cafe,
+      speakerLineEn: 'Hi there! What can I get started for you today?',
+      speakerLineJa: 'こんにちは！本日は何をご用意しましょうか？',
+      englishAudioText: 'Could I get a hot latte to go, please?',
+      phoneticGuide: '/kʊd aɪ ɡet ə hɑːt ˈlɑːteɪ tə ɡoʊ pliːz/',
+      katakanaRhythm: 'クダイ ゲッタ ホット ラテイ トゥ ゴウ プリーズ',
+      options: [
+        {
+          id: 'sp-q2-a',
+          textEn: 'Could I get a hot latte to go, please?',
+          labelJa: '丁寧で自然な定番フレーズ（to go ＝ 持ち帰りで）',
+          politenessLevel: '自然・丁寧',
+          whyWrongOrRight: '正解！Could I get 〜? と to go（持ち帰り用）の組み合わせが最も自然です。',
+        },
+        {
+          id: 'sp-q2-b',
+          textEn: 'Give me one hot latte for take out.',
+          labelJa: '命令形でぶっきらぼう＋take out の使い方が不自然',
+          politenessLevel: 'やや失礼',
+          whyWrongOrRight: 'Give me は命令口調になり、店員さんへの注文では避けるのがマナーです。',
+        },
+        {
+          id: 'sp-q2-c',
+          textEn: 'I take a hot latte for going home.',
+          labelJa: '現在形＋for going home という直訳表現',
+          politenessLevel: '不自然',
+          whyWrongOrRight: 'その場の注文では現在形 I take ではなく Could I get / I’ll have を使います。',
+        },
+      ],
+      correctOptionId: 'sp-q2-a',
+      explanation: {
+        headline: '注文の黄金パターン「Could I get 〜 to go, please?」',
+        coreRule:
+          '日本語の「テイクアウトで」は和製英語に近く、英語圏のカフェでは「店内＝for here」「持ち帰り＝to go」と表現します。',
+        literalOrder: '私は手に入れられますか / ホットラテを / 外へ行くために(持ち帰りで) / どうぞ',
+        nuanceNote: 'I’ll have a hot latte to go, please. も同じく100点満点の自然表現です。',
+        grammarBlocks: [
+          { role: 'V', label: '丁寧な依頼', english: 'Could I get', japanese: 'いただけますか' },
+          { role: 'O', label: '何を (O)', english: 'a hot latte', japanese: 'ホットラテを1つ' },
+          { role: 'M', label: '形態 (M)', english: 'to go, please', japanese: '持ち帰りでお願いします' },
+        ],
+      },
+    },
+
+    // Q3: Vocab Choice (3級〜準2級頻出単語 appointment)
+    {
+      id: 'sp-q3',
+      unitId: 'special-challenge-15',
+      type: 'vocab-choice',
+      promptJa: '【第3問・単語】I have a dentist ( ___ ) at three o’clock this afternoon.',
+      subPrompt: '「今日の午後3時に歯医者の予約（面会の約束）があります」に入る英単語は？',
+      englishAudioText: "I have a dentist appointment at three o'clock this afternoon.",
+      phoneticGuide: '/aɪ hæv ə ˈdentɪst əˈpɔɪntmənt æt θriː əˈklɑːk/',
+      katakanaRhythm: 'アイ ハヴァ デンティスト アポイントメント アット スリー オクロック',
+      options: [
+        {
+          id: 'sp-q3-a',
+          textEn: 'appointment',
+          labelJa: '（病院・美容院・面会など「人と会う」時間の）予約・約束（正解）',
+          whyWrongOrRight: '正解！歯医者や病院、ビジネスで人と会う約束には appointment を使います！',
+        },
+        {
+          id: 'sp-q3-b',
+          textEn: 'instrument',
+          labelJa: '楽器・器具（musical instrument）',
+          whyWrongOrRight: 'ピアノなどの楽器や精密器具を表す名詞です。',
+        },
+        {
+          id: 'sp-q3-c',
+          textEn: 'environment',
+          labelJa: '環境（natural environment）',
+          whyWrongOrRight: '自然環境や生活環境を表す名詞です。',
+        },
+        {
+          id: 'sp-q3-d',
+          textEn: 'improvement',
+          labelJa: '改善・上達',
+          whyWrongOrRight: '成績や状況が良くなることを表す名詞です。',
+        },
+      ],
+      correctOptionId: 'sp-q3-a',
+      explanation: {
+        headline: '準2級の超定番！「appointment（人と会う予約）」vs「reservation（席や部屋の確保）」',
+        coreRule:
+          'ホテルやレストランの「場所・席」を押さえるのが reservation、医者・歯医者・取引先など「人の時間」を押さえるのが appointment です！',
+        literalOrder: '私は持っています / 歯医者の予約を / 今日の午後3時に',
+        nuanceNote: '-ment で終わる4つの名詞はすべて3級・準2級で超頻出なのでまとめて押さえましょう！',
+        grammarBlocks: [
+          { role: 'S', label: '誰が (S)', english: 'I', japanese: '私は' },
+          { role: 'V', label: '持っている (V)', english: 'have', japanese: '入っている' },
+          { role: 'O', label: '何を (単語)', english: 'a dentist appointment', japanese: '歯医者の予約が' },
+          { role: 'M', label: 'いつ (M)', english: "at three o'clock", japanese: '3時に' },
+        ],
+      },
+    },
+
+    // Q4: Listening Tiles
+    {
+      id: 'sp-q4',
+      unitId: 'special-challenge-15',
+      type: 'listening-tiles',
+      promptJa: '【第4問】音声を聞いて、聞こえた通りの英語タイルを並べよう',
+      subPrompt: '「どれくらい時間がかかりますか？」を表す超重要フレーズです',
+      englishAudioText: 'How long does it take to get to the airport?',
+      phoneticGuide: '/haʊ lɔːŋ dʌz ɪt teɪk tə ɡet tə ði ˈerpɔːrt/',
+      katakanaRhythm: 'ハウ ロング ダズィット テイク トゥ ゲット トゥ ジ エアポート',
+      correctTokens: [
+        'How',
+        'long',
+        'does',
+        'it',
+        'take',
+        'to',
+        'get',
+        'to',
+        'the',
+        'airport?',
+      ],
+      distractorTokens: ['much', 'arrive'],
+      explanation: {
+        headline: '所要時間を聞く黄金の型「How long does it take to 〜?」',
+        coreRule:
+          'take のコアイメージは「（時間や労力を）ひょいっと奪う・必要とする」。「空港に着くまでに、状況(it)はどれくらいの時間を必要としますか？」という構造です。',
+        literalOrder: 'どのくらい長く / それは必要としますか / 到達するのに / 空港へ',
+        nuanceNote: 'does it（ダズィット）の音の連結を聞き取れるようになるとリスニングが一気に楽になります。',
+        grammarBlocks: [
+          { role: 'M', label: '疑問 (M)', english: 'How long', japanese: 'どれくらい長く' },
+          { role: 'S', label: '形式主語 (S)', english: 'does it', japanese: 'それは〜しますか' },
+          { role: 'V', label: '要する (V)', english: 'take', japanese: '時間がかかる' },
+          { role: 'M', label: '到達先 (M)', english: 'to get to the airport', japanese: '空港に着くのに' },
+        ],
+      },
+    },
+
+    // Q5: Word Order (look forward to + -ing)
+    {
+      id: 'sp-q5',
+      unitId: 'special-challenge-15',
+      type: 'word-order',
+      promptJa: '【第5問】「あなたからのお返事を楽しみに待っています」を英語で組み立てよう',
+      subPrompt: 'look forward to の後ろに来る動詞の形（原形か -ing か）に要注意！',
+      englishAudioText: 'I am looking forward to hearing from you.',
+      phoneticGuide: '/aɪ æm ˈlʊkɪŋ ˈfɔːrwərd tə ˈhɪrɪŋ frʌm juː/',
+      katakanaRhythm: 'アイ アム ルッキング フォーワード トゥ ヒアリング フロム ユー',
+      correctTokens: [
+        'I',
+        'am',
+        'looking',
+        'forward',
+        'to',
+        'hearing',
+        'from',
+        'you.',
+      ],
+      distractorTokens: ['hear', 'for'],
+      explanation: {
+        headline: 'look forward to の「to」は矢印の前置詞！後ろは必ず名詞・動名詞(-ing)',
+        coreRule:
+          'look forward to 〜 は「〜の方向（to）へ身を乗り出して視線を向ける」がコアイメージ。この to は不定詞ではなく前置詞なので、後ろには hearing（〜すること）という名詞の形を置きます。',
+        literalOrder: '私は / 前のめりに見つめている / 〜へ向かって / あなたから便りを聞くことに',
+        nuanceNote: 'hear from 人 ＝「（人）から連絡・便りをもらう」もセットで覚えましょう。',
+        grammarBlocks: [
+          { role: 'S', label: '誰が (S)', english: 'I', japanese: '私は' },
+          { role: 'V', label: 'どうしている (V)', english: 'am looking forward', japanese: '楽しみに待っている' },
+          { role: 'M', label: '方向の前置詞', english: 'to', japanese: '〜へ向かって' },
+          { role: 'O', label: '対象 (-ing)', english: 'hearing from you', japanese: 'あなたから連絡をもらうこと' },
+        ],
+      },
+    },
+
+    // Q6: Vocab Choice (準2級頻出単語 ingredient)
+    {
+      id: 'sp-q6',
+      unitId: 'special-challenge-15',
+      type: 'vocab-choice',
+      promptJa: '【第6問・単語】Fresh tomatoes and basil are the main ( ___ ) of this pasta sauce.',
+      subPrompt: '「新鮮なトマトとバジルが、このパスタソースの主な材料（食材）です」',
+      sceneImage: ASSETS.cafe,
+      englishAudioText: 'Fresh tomatoes and basil are the main ingredients of this pasta sauce.',
+      phoneticGuide: '/ɑːr ðə meɪn ɪnˈɡriːdiənts əv ðɪs ˈpɑːstə sɔːs/',
+      katakanaRhythm: 'アー ザ メイン イングリーディエンツ オブ ディス パスタ ソース',
+      options: [
+        {
+          id: 'sp-q6-a',
+          textEn: 'ingredients',
+          labelJa: '（料理の）材料・食材・成分（正解）',
+          whyWrongOrRight: '正解！料理の材料・レシピの食材を表す準2級最頻出単語 ingredients です！',
+        },
+        {
+          id: 'sp-q6-b',
+          textEn: 'instructions',
+          labelJa: '説明書・指示（取扱説明）',
+          whyWrongOrRight: '機械の説明書や手順を指す名詞です（スペルが似ているので注意！）。',
+        },
+        {
+          id: 'sp-q6-c',
+          textEn: 'inventions',
+          labelJa: '発明品',
+          whyWrongOrRight: '新しく作られた機械や技術を指します。',
+        },
+        {
+          id: 'sp-q6-d',
+          textEn: 'impressions',
+          labelJa: '印象（first impression＝第一印象）',
+          whyWrongOrRight: '人や物に対する印象を表す名詞です。',
+        },
+      ],
+      correctOptionId: 'sp-q6-a',
+      explanation: {
+        headline: '料理・健康トピックの鉄板単語「ingredient（材料・成分）」！',
+        coreRule:
+          '木材や布などの「製品の原料」は material を使いますが、複数の食材を混ぜ合わせて作る「料理の材料・化粧品の成分」には必ず ingredient を使います！',
+        literalOrder: '新鮮なトマトとバジルは / 主な材料です / このパスタソースの',
+        nuanceNote: 'お菓子のパッケージ裏面にある「原材料名」も英語では Ingredients と書かれています！',
+        grammarBlocks: [
+          { role: 'S', label: '何が (S)', english: 'Fresh tomatoes and basil', japanese: '新鮮なトマトとバジルは' },
+          { role: 'V', label: '＝です (V)', english: 'are', japanese: '〜である' },
+          { role: 'C', label: '主な材料 (C)', english: 'the main ingredients', japanese: '主な材料' },
+          { role: 'M', label: '何の (M)', english: 'of this pasta sauce', japanese: 'このパスタソースの' },
+        ],
+      },
+    },
+
+    // Q7: Word Order (Indirect Question SV order!)
+    {
+      id: 'sp-q7',
+      unitId: 'special-challenge-15',
+      type: 'word-order',
+      promptJa: '【第7問】「一番近いトイレがどこにあるか教えていただけますか？」を並べよう',
+      subPrompt: '間接疑問文の超重要ルール：where の後ろは疑問文ではなく「S + V」の語順！',
+      sceneImage: ASSETS.airport,
+      englishAudioText: 'Could you tell me where the nearest restroom is?',
+      phoneticGuide: '/kʊd juː tel miː wer ðə ˈnɪrɪst ˈrestruːm ɪz/',
+      katakanaRhythm: 'クッジュー テル ミー ウェア ザ ニアレスト レストルーム イズ',
+      correctTokens: [
+        'Could',
+        'you',
+        'tell',
+        'me',
+        'where',
+        'the',
+        'nearest',
+        'restroom',
+        'is?',
+      ],
+      distractorTokens: ['does', 'place'],
+      explanation: {
+        headline: '文の途中に埋め込まれた疑問詞の後ろは「普通の語順（S + V）」に戻る！',
+        coreRule:
+          '単体なら Where is the nearest restroom? ですが、Could you tell me の後ろに1つの名詞ブロックとして入るときは where [the nearest restroom (S)] [is (V)] の順番になります。',
+        literalOrder: '教えていただけますか / 私に / どこに / 一番近いトイレが / あるのかを',
+        nuanceNote: 'where is the nearest restroom? としてしまうミスは英検でも会話でも最頻出です！',
+        grammarBlocks: [
+          { role: 'V', label: '丁寧な依頼', english: 'Could you tell', japanese: '教えていただけますか' },
+          { role: 'O', label: '誰に (O1)', english: 'me', japanese: '私に' },
+          { role: 'O', label: '何を・疑問詞節 (O2)', english: 'where the nearest restroom is', japanese: '一番近いトイレがどこにあるかを' },
+        ],
+      },
+    },
+
+    // Q8: Contextual Choice (Phrasal Verb put off vs call off vs turn down)
+    {
+      id: 'sp-q8',
+      unitId: 'special-challenge-15',
+      type: 'contextual-choice',
+      promptJa: '【第8問】「台風が近づいているため、私たちは野外イベントを来週に延期することにした」に合う熟語は？',
+      subPrompt: '「中止する」ではなく「後ろの日程へ押しやる（延期する）」コアイメージを選ぼう',
+      englishAudioText: 'We decided to put off the outdoor event until next week.',
+      phoneticGuide: '/wiː dɪˈsaɪdɪd tə pʊt ɔːf ði ˈaʊtdɔːr ɪˈvent ənˈtɪl nekst wiːk/',
+      katakanaRhythm: 'ウィー ディサイディッド トゥ プット オフ ジ アウトドア イベント アンティル ネクスト ウィーク',
+      options: [
+        {
+          id: 'sp-q8-a',
+          textEn: 'We decided to put off the outdoor event until next week.',
+          labelJa: 'put off ＝ 予定を一旦離して先へ置く（延期する / postpone）',
+          politenessLevel: '自然・標準',
+          whyWrongOrRight: '正解！put（置く）＋ off（今という地点から離して先へ）＝「延期する」です。',
+        },
+        {
+          id: 'sp-q8-b',
+          textEn: 'We decided to call off the outdoor event until next week.',
+          labelJa: 'call off ＝ 完全に白紙に戻す（中止する / cancel）',
+          politenessLevel: '意味が異なる',
+          whyWrongOrRight: 'call off は「中止する」なので、until next week（来週まで延期）と矛盾します。',
+        },
+        {
+          id: 'sp-q8-c',
+          textEn: 'We decided to turn down the outdoor event until next week.',
+          labelJa: 'turn down ＝ 音量や提案を下へ向ける（断る・音を下げる）',
+          politenessLevel: '意味が異なる',
+          whyWrongOrRight: 'turn down は招待や提案を「丁重に断る」という意味になります。',
+        },
+      ],
+      correctOptionId: 'sp-q8-a',
+      explanation: {
+        headline: 'put off（先へ離して置く＝延期）と call off（声をかけて取りやめる＝中止）！',
+        coreRule:
+          'off のコアイメージは「分離（ペリッと離れる）」。今ある予定を今日から離して来週に置くのが put off（＝postpone）、試合終了の笛のように声をかけて完全に打ち切るのが call off（＝cancel）です。',
+        literalOrder: '私たちは決めた / 先へ離して置くことを(延期することを) / 野外イベントを / 来週まで',
+        nuanceNote: '英検準2級〜準1級の熟語問題で毎年のように出題される超重要ペアです。',
+        grammarBlocks: [
+          { role: 'S', label: '誰が (S)', english: 'We', japanese: '私たちは' },
+          { role: 'V', label: 'どうした (V)', english: 'decided to put off', japanese: '延期することに決めた' },
+          { role: 'O', label: '何を (O)', english: 'the outdoor event', japanese: '野外イベントを' },
+          { role: 'M', label: 'いつまで (M)', english: 'until next week', japanese: '来週まで' },
+        ],
+      },
+    },
+
+    // Q9: Listening Tiles (Used to vs Be used to -ing)
+    {
+      id: 'sp-q9',
+      unitId: 'special-challenge-15',
+      type: 'listening-tiles',
+      promptJa: '【第9問】音声を聞いて、聞こえた通りの英語タイルを並べよう',
+      subPrompt: '「早起きすることに慣れている」を表す be used to -ing の形を聞き取ろう！',
+      englishAudioText: 'She is used to getting up early every day.',
+      phoneticGuide: '/ʃiː ɪz ˈjuːst tə ˈɡetɪŋ ʌp ˈɜːrli ˈevri deɪ/',
+      katakanaRhythm: 'シー イズ ユースト トゥ ゲッティング アップ アーリー エヴリ デイ',
+      correctTokens: [
+        'She',
+        'is',
+        'used',
+        'to',
+        'getting',
+        'up',
+        'early',
+        'every',
+        'day.',
+      ],
+      distractorTokens: ['get', 'use'],
+      explanation: {
+        headline: '「昔〜したものだ (used to 原形)」と「〜に慣れている (be used to -ing)」！',
+        coreRule:
+          'be used to 〜 の used は「使い込まれた・馴染んだ（形容詞）」、to は「〜に対して（前置詞）」。だから後ろには名詞・動名詞（getting up）が来ます！',
+        literalOrder: '彼女は / 馴染んだ状態だ / 〜に対して / 早起きすることに / 毎日',
+        nuanceNote: '発音も /juːzd/ ではなく濁らない「ユースト トゥ（/juːst tə/）」になります。',
+        grammarBlocks: [
+          { role: 'S', label: '誰が (S)', english: 'She', japanese: '彼女は' },
+          { role: 'V', label: '状態 (V+C)', english: 'is used to', japanese: '〜に慣れている' },
+          { role: 'O', label: '何に (-ing)', english: 'getting up early', japanese: '早起きすることに' },
+          { role: 'M', label: '頻度 (M)', english: 'every day', japanese: '毎日' },
+        ],
+      },
+    },
+
+    // Q10: Word Order (prevent O from -ing)
+    {
+      id: 'sp-q10',
+      unitId: 'special-challenge-15',
+      type: 'word-order',
+      promptJa: '【第10問】「激しい雪のせいで、電車が時間通りに出発できなかった」を英語の語順で並べよう',
+      subPrompt: '無生物主語：激しい雪が → 妨げた(prevented) → 電車を → 出発することから(from -ing)',
+      sceneImage: ASSETS.airport,
+      englishAudioText: 'Heavy snow prevented the train from leaving on time.',
+      phoneticGuide: '/ˈhevi snoʊ prɪˈventɪd ðə treɪn frʌm ˈliːvɪŋ ɑːn taɪm/',
+      katakanaRhythm: 'ヘヴィ スノウ プリヴェンティッド ザ トレイン フロム リーヴィング オン タイム',
+      correctTokens: [
+        'Heavy',
+        'snow',
+        'prevented',
+        'the',
+        'train',
+        'from',
+        'leaving',
+        'on',
+        'time.',
+      ],
+      distractorTokens: ['to', 'leave'],
+      explanation: {
+        headline: '英語らしい因果関係エンジン「原因 prevent O from -ing」！',
+        coreRule:
+          'from のコアイメージは「引き離す起点」。激しい雪が電車を「定刻発車という行動から引き離して止めた」と描くことで、「〜のせいで…できなかった」を一文でスマートに表現できます。',
+        literalOrder: '激しい雪が / 妨げた / 電車を / 〜することから引き離して / 時間通りに出発すること',
+        nuanceNote: 'keep O from -ing / stop O from -ing もまったく同じコアイメージで使えます！',
+        grammarBlocks: [
+          { role: 'S', label: '原因 (S)', english: 'Heavy snow', japanese: '激しい雪が' },
+          { role: 'V', label: '妨げた (V)', english: 'prevented', japanese: '阻んだ' },
+          { role: 'O', label: '対象 (O)', english: 'the train', japanese: '電車を' },
+          { role: 'M', label: '引き離す動作', english: 'from leaving on time', japanese: '定刻に出発することから' },
+        ],
+      },
+    },
+
+    // Q11: Vocab Choice (準2級〜2級頻出単語 appreciate)
+    {
+      id: 'sp-q11',
+      unitId: 'special-challenge-15',
+      type: 'vocab-choice',
+      promptJa: '【第11問・単語】I really ( ___ ) all your kind help during our move last weekend.',
+      subPrompt: '「先週末の引っ越しの際、親切に手伝ってくださったことに心から感謝しています」',
+      englishAudioText: 'I really appreciate all your kind help during our move last weekend.',
+      phoneticGuide: '/aɪ ˈrɪəli əˈpriːʃieɪt ɔːl jʊr kaɪnd help/',
+      katakanaRhythm: 'アイ リアリー アプリーシエイト オール ユア カインド ヘルプ',
+      options: [
+        {
+          id: 'sp-q11-a',
+          textEn: 'appreciate',
+          labelJa: '（行為や支援に）感謝する・価値を高く評価する（正解）',
+          whyWrongOrRight: '正解！appreciate は目的語に「人 (you)」ではなく「相手の助け・親切 (your help)」を置いて感謝を表す超重要動詞です！',
+        },
+        {
+          id: 'sp-q11-b',
+          textEn: 'apologize',
+          labelJa: '謝罪する・謝る（apologize for ~）',
+          whyWrongOrRight: 'apologize は「謝る」という自動詞なので意味も語法も逆になります。',
+        },
+        {
+          id: 'sp-q11-c',
+          textEn: 'approach',
+          labelJa: '〜に近づく・接近する',
+          whyWrongOrRight: '場所や時期、問題に近づくという意味です。',
+        },
+        {
+          id: 'sp-q11-d',
+          textEn: 'announce',
+          labelJa: '〜を発表する・告知する',
+          whyWrongOrRight: 'ニュースや予定を公に知らせるという意味です。',
+        },
+      ],
+      correctOptionId: 'sp-q11-a',
+      explanation: {
+        headline: '準2級・2級で大活躍！「thank 人」と「appreciate 物事（助け・親切）」！',
+        coreRule:
+          'thank you のように thank の後ろは「人」ですが、appreciate の後ろには your help / your kindness のように「してくれたこと」を置きます。I really appreciate it!（本当に助かります・感謝します！）は会話でも超頻出です。',
+        literalOrder: '私は心から感謝しています / あなたの親切な手助けすべてに / 先週末の引っ越しの間の',
+        nuanceNote: 'ap- で始まる4つの動詞（appreciate / apologize / approach / announce）はすべて準2級必須です！',
+        grammarBlocks: [
+          { role: 'S', label: '誰が (S)', english: 'I', japanese: '私は' },
+          { role: 'V', label: '感謝する (V)', english: 'really appreciate', japanese: '心から感謝している' },
+          { role: 'O', label: '何に (単語)', english: 'all your kind help', japanese: '親切な手助けすべてに' },
+          { role: 'M', label: 'いつ (M)', english: 'during our move last weekend', japanese: '先週末の引っ越し中に' },
+        ],
+      },
+    },
+
+    // Q12: Word Order (Second Conditional Subjunctive)
+    {
+      id: 'sp-q12',
+      unitId: 'special-challenge-15',
+      type: 'word-order',
+      promptJa: '【第12問】「もし私があなたの立場だったら、その申し出を受けるでしょう」を並べよう',
+      subPrompt: '現実と違う仮定（仮定法過去）：過去形を使って「現実からの距離（もしもの世界）」を表す！',
+      englishAudioText: 'If I were in your shoes, I would accept the offer.',
+      phoneticGuide: '/ɪf aɪ wɜːr ɪn jʊr ʃuːz aɪ wʊd əkˈsept ði ˈɔːfər/',
+      katakanaRhythm: 'イフ アイ ワー イン ユア シューズ アイ ウッド アクセプト ジ オファー',
+      correctTokens: [
+        'If',
+        'I',
+        'were',
+        'in',
+        'your',
+        'shoes,',
+        'I',
+        'would',
+        'accept',
+        'the',
+        'offer.',
+      ],
+      distractorTokens: ['am', 'will'],
+      explanation: {
+        headline: '現実から1歩離れた妄想・仮定は「過去形（距離感）＋ would」！',
+        coreRule:
+          '英語の過去形の本質は「時間的な過去」だけでなく「現実からの距離」です。「私はあなたにはなれないけれど、もしあなたの靴の中（＝立場）にいたら」と距離を取るため If I were 〜, I would ... を使います。',
+        literalOrder: 'もし私がいたなら / あなたの靴の中に(立場に) / 私なら〜するだろう / その申し出を受け入れる',
+        nuanceNote: 'in someone’s shoes ＝「〜の立場で」は英検でもビジネス会話でも大活躍する表現です！',
+        grammarBlocks: [
+          { role: 'M', label: '仮定条件 (M)', english: 'If I were in your shoes,', japanese: 'もしあなたの立場なら' },
+          { role: 'S', label: '誰が (S)', english: 'I', japanese: '私は' },
+          { role: 'V', label: '推量＋動詞 (V)', english: 'would accept', japanese: '受け入れるだろう' },
+          { role: 'O', label: '何を (O)', english: 'the offer', japanese: 'その申し出を' },
+        ],
+      },
+    },
+
+    // Q13: Contextual Choice (Modal + have p.p. should have vs must have vs cannot have)
+    {
+      id: 'sp-q13',
+      unitId: 'special-challenge-15',
+      type: 'contextual-choice',
+      promptJa: '【第13問】予約なしで人気レストランに行ったら満席だった！「事前に予約しておけばよかったなあ」はどれ？',
+      subPrompt: '過去の行動に対する「後悔（〜すべきだったのに実際はしなかった）」を表す助動詞＋have p.p.',
+      sceneImage: ASSETS.cafe,
+      speakerLineEn: "I'm sorry, we're fully booked for tonight.",
+      speakerLineJa: '申し訳ございません、今夜は満席となっております。',
+      englishAudioText: 'We should have made a reservation in advance.',
+      phoneticGuide: '/wiː ˈʃʊdəv meɪd ə ˌrezərˈveɪʃən ɪn ədˈvæns/',
+      katakanaRhythm: 'ウィー シュダヴ メイダ レザヴェイション イン アドヴァンス',
+      options: [
+        {
+          id: 'sp-q13-a',
+          textEn: 'We should have made a reservation in advance.',
+          labelJa: 'should have + 過去分詞（〜すべきだったのに、実際はしなかった）',
+          politenessLevel: '自然・定番',
+          whyWrongOrRight: '正解！過去の後悔を表す最も自然な表現です（会話では should’ve と発音）。',
+        },
+        {
+          id: 'sp-q13-b',
+          textEn: 'We must have made a reservation in advance.',
+          labelJa: 'must have + 過去分詞（過去に〜したに違いないという確信）',
+          politenessLevel: '意味が異なる',
+          whyWrongOrRight: 'must have p.p. は「私たちは予約したに違いない！」という過去の推量になってしまいます。',
+        },
+        {
+          id: 'sp-q13-c',
+          textEn: 'We should make a reservation yesterday.',
+          labelJa: '現在の助動詞＋yesterday（時制の不一致）',
+          politenessLevel: '文法エラー',
+          whyWrongOrRight: 'should＋原形は「これから〜すべき」なので、過去の出来事の後悔には should have p.p. を使います。',
+        },
+      ],
+      correctOptionId: 'sp-q13-a',
+      explanation: {
+        headline: '過去のプチ後悔は「should have + 過去分詞（シュダヴ〜）」！',
+        coreRule:
+          'should（〜するのが当然・望ましい）＋ have 過去分詞（完了＝過去の振り返り）で、「本当はそうすべきだったのに、しなかった！」という後悔をバッチリ表現できます。',
+        literalOrder: '私たちは〜すべきだった / 予約を作っておくことを / 事前に(前もって)',
+        nuanceNote: 'in advance（前もって・事前に）も英検2級〜準1級で超頻出の熟語です。',
+        grammarBlocks: [
+          { role: 'S', label: '誰が (S)', english: 'We', japanese: '私たちは' },
+          { role: 'V', label: '過去の後悔 (V)', english: 'should have made', japanese: '作っておくべきだった' },
+          { role: 'O', label: '何を (O)', english: 'a reservation', japanese: '予約を' },
+          { role: 'M', label: 'いつ (M)', english: 'in advance', japanese: '事前に' },
+        ],
+      },
+    },
+
+    // Q14: Listening Tiles (Causative have + O + p.p.)
+    {
+      id: 'sp-q14',
+      unitId: 'special-challenge-15',
+      type: 'listening-tiles',
+      promptJa: '【第14問】音声を聞いて、聞こえた通りの英語タイルを並べよう',
+      subPrompt: '「プロにスマホを修理してもらった」を表す have + 物 + 過去分詞 の構造！',
+      englishAudioText: 'I had my smartphone repaired at the shop yesterday.',
+      phoneticGuide: '/aɪ hæd maɪ ˈsmɑːrtfoʊn rɪˈperd æt ðə ʃɑːp ˈjestərdeɪ/',
+      katakanaRhythm: 'アイ ハッド マイ スマートフォン リペアード アッザ ショップ イェスタデイ',
+      correctTokens: [
+        'I',
+        'had',
+        'my',
+        'smartphone',
+        'repaired',
+        'at',
+        'the',
+        'shop',
+        'yesterday.',
+      ],
+      distractorTokens: ['repair', 'repairing'],
+      explanation: {
+        headline: 'プロに頼んで何かをしてもらうときは「have + 物 + 過去分詞」！',
+        coreRule:
+          'I repaired my smartphone だと「自分で分解して直した」意味になります。お店のプロに直してもらったときは、「自分のスマホが修理された状況（my smartphone ＝ repaired）を持った（had）」と並べます。',
+        literalOrder: '私は持った(してもらった) / 自分のスマホを / 修理された状態に / お店で昨日',
+        nuanceNote: '髪を切ってもらったときも I cut my hair ではなく I had my hair cut! が正解です。',
+        grammarBlocks: [
+          { role: 'S', label: '誰が (S)', english: 'I', japanese: '私は' },
+          { role: 'V', label: '状況を得た (V)', english: 'had', japanese: '〜してもらった' },
+          { role: 'O', label: '何を (O)', english: 'my smartphone', japanese: '自分のスマホを' },
+          { role: 'C', label: 'どうされた状態 (C)', english: 'repaired at the shop yesterday', japanese: '昨日お店で修理された状態に' },
+        ],
+      },
+    },
+
+    // Q15: Final Boss Question! Word Order (The比較級..., the比較級...)
+    {
+      id: 'sp-q15',
+      unitId: 'special-challenge-15',
+      type: 'word-order',
+      promptJa: '【最終第15問】「英語を声に出して練習すればするほど、ますます自信がつきます」を完成させよう！',
+      subPrompt: 'ラスト問題！「〜すればするほど、ますます…」を表す The + 比較級 ..., the + 比較級 ... 構文！',
+      englishAudioText: 'The more you practice speaking English, the more confident you become.',
+      phoneticGuide: '/ðə mɔːr juː ˈpræktɪs ˈspiːkɪŋ ˈɪŋɡlɪʃ ðə mɔːr ˈkɑːnfɪdənt juː bɪˈkʌm/',
+      katakanaRhythm: 'ザ モア ユー プラクティス スピーキング イングリッシュ ザ モア コンフィデント ユー ビカム',
+      correctTokens: [
+        'The',
+        'more',
+        'you',
+        'practice',
+        'speaking',
+        'English,',
+        'the',
+        'more',
+        'confident',
+        'you',
+        'become.',
+      ],
+      distractorTokens: ['most', 'speak'],
+      explanation: {
+        headline: '比例してグングン伸びる黄金リズム「The 比較級 S V, the 比較級 S V」！',
+        coreRule:
+          '前半で「どれくらい練習量が増えるか（The more you practice speaking English）」を提示し、それに連動して後半で「その分だけ自信が増す（the more confident you become）」と受け止める美しい英語表現です。また practice の後ろは必ず -ing（speaking）になります！',
+        literalOrder: 'より多くあなたが英語を話す練習をするほど / より自信に満ちた状態に / あなたはなっていく',
+        nuanceNote: '全15問クリアおめでとうございます！この達成で +200 XP（宝箱1個分満タン）獲得です！',
+        grammarBlocks: [
+          { role: 'M', label: '比例の前半', english: 'The more you practice speaking English,', japanese: '英語を話す練習をすればするほど' },
+          { role: 'C', label: '連動する変化 (C)', english: 'the more confident', japanese: 'ますます自信に満ちた状態に' },
+          { role: 'S', label: '誰が (S)', english: 'you', japanese: 'あなたは' },
+          { role: 'V', label: '変化する (V)', english: 'become', japanese: 'なっていく' },
+        ],
+      },
+    },
+  ],
+};
